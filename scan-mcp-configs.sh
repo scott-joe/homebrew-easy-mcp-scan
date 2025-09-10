@@ -5,6 +5,31 @@
 
 set -e
 
+# Function to show usage
+show_usage() {
+    echo "Usage: $0 [OPTIONS]"
+    echo ""
+    echo "OPTIONS:"
+    echo "  -h, --help    Show this help message"
+    echo ""
+    echo "This script scans for MCP configurations and shows server information before security scanning."
+}
+
+# Parse command line arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -h|--help)
+            show_usage
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $1"
+            show_usage
+            exit 1
+            ;;
+    esac
+done
+
 # Script directory
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -39,6 +64,124 @@ print_error() {
 
 print_info() {
     echo -e "${CYAN}ℹ $1${NC}"
+}
+
+# Function to get concise MCP server summary using JSON parsing
+get_mcp_summary() {
+    local config_path="$1"
+    
+    # Run inspect command with JSON output
+    local inspect_json
+    if inspect_json=$(uvx mcp-scan@latest inspect --json "$config_path" 2>/dev/null); then
+        if [[ -n "$inspect_json" ]]; then
+            # Use jq to parse JSON and extract server information
+            local summary
+            if [[ "$USE_JQ" == "true" ]]; then
+                # Create formatted summary with colors
+                summary=$(echo "$inspect_json" | jq -r '
+                    to_entries[] | .value as $config |
+                    if ($config.servers | length > 0) then
+                        ($config.servers[] | 
+                            .name as $server_name |
+                            $server_name + "\n" + 
+                            (if .signature.tools | length > 0 then
+                                ([.signature.tools[] | 
+                                    .name as $tool_name |
+                                    (.description // "No description available") as $desc |
+                                    # Take first sentence or first 100 chars
+                                    (if ($desc | test("\\.")) then
+                                        ($desc | split(".")[0] + ".")
+                                    else
+                                        (if ($desc | length) > 100 then
+                                            ($desc[0:100] + "...")
+                                        else
+                                            $desc
+                                        end)
+                                    end) as $short_desc |
+                                    "TOOL_NAME:" + $tool_name + " DESC:" + $short_desc
+                                ] | join("\n"))
+                            else
+                                "TOOL_NAME:none DESC:No tools available"
+                            end)
+                        )
+                    else
+                        empty
+                    end' 2>/dev/null
+                )
+                
+                # Format the output with colors and proper alignment
+                if [[ -n "$summary" ]]; then
+                    formatted_summary=""
+                    while IFS= read -r line; do
+                        if [[ "$line" =~ ^[A-Za-z0-9_-]+$ ]]; then
+                            # Server name line
+                            formatted_summary+="${BLUE}📦 MCP Server: ${CYAN}$line${NC}\n"
+                        elif [[ "$line" =~ ^TOOL_NAME:(.*)\ DESC:(.*)$ ]]; then
+                            tool_name="${BASH_REMATCH[1]}"
+                            desc="${BASH_REMATCH[2]}"
+                            # Format: "  • TOOL_NAME: Description"
+                            formatted_summary+="  ${GREEN}• ${YELLOW}${tool_name}${NC}: ${desc}\n"
+                        fi
+                    done <<< "$summary"
+                    summary="$formatted_summary"
+                fi
+            else
+                # Fallback to Node.js if jq is not available
+                raw_summary=$(echo "$inspect_json" | node -e '
+                    const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
+                    for (const [path, config] of Object.entries(data)) {
+                        if (config.servers && config.servers.length > 0) {
+                            config.servers.forEach(server => {
+                                console.log(server.name);
+                                if (server.signature?.tools && server.signature.tools.length > 0) {
+                                    server.signature.tools.forEach(tool => {
+                                        let desc = tool.description || "No description available";
+                                        // Take first sentence or first 100 chars
+                                        let shortDesc;
+                                        if (desc.includes(".")) {
+                                            shortDesc = desc.split(".")[0] + ".";
+                                        } else if (desc.length > 100) {
+                                            shortDesc = desc.substring(0, 100) + "...";
+                                        } else {
+                                            shortDesc = desc;
+                                        }
+                                        console.log(`TOOL_NAME:${tool.name} DESC:${shortDesc}`);
+                                    });
+                                } else {
+                                    console.log("TOOL_NAME:none DESC:No tools available");
+                                }
+                            });
+                        }
+                    }
+                ' 2>/dev/null
+                )
+                
+                # Format the Node.js output with colors
+                if [[ -n "$raw_summary" ]]; then
+                    formatted_summary=""
+                    while IFS= read -r line; do
+                        if [[ "$line" =~ ^[A-Za-z0-9_-]+$ ]]; then
+                            # Server name line
+                            formatted_summary+="${BLUE}📦 MCP Server: ${CYAN}$line${NC}\n"
+                        elif [[ "$line" =~ ^TOOL_NAME:(.*)\ DESC:(.*)$ ]]; then
+                            tool_name="${BASH_REMATCH[1]}"
+                            desc="${BASH_REMATCH[2]}"
+                            # Format: "  • TOOL_NAME: Description"
+                            formatted_summary+="  ${GREEN}• ${YELLOW}${tool_name}${NC}: ${desc}\n"
+                        fi
+                    done <<< "$raw_summary"
+                    summary="$formatted_summary"
+                fi
+            fi
+            
+            if [[ -n "$summary" ]]; then
+                echo -e "$summary"
+                return 0
+            fi
+        fi
+    fi
+    
+    return 1
 }
 
 # Function to check and install jq if needed
@@ -217,9 +360,13 @@ print_header "Scanning found configuration files with mcp-scan"
 for config_path in "${found_configs[@]}"; do
     echo
     print_info "Scanning: $config_path"
+    
+    # Show concise MCP server summary before security scan
+    get_mcp_summary "$config_path" && print_info "Scan will check these MCP server capabilities for potential risks"
+    
     echo "$(printf '─%.0s' {1..80})"
     
-    if uvx mcp-scan@latest inspect "$config_path" 2>/dev/null; then
+    if uvx mcp-scan@latest scan "$config_path" 2>/dev/null; then
         successful_scans+=("$config_path")
     else
         print_error "Failed to scan or no MCP servers found in: $config_path"
@@ -253,37 +400,7 @@ if [[ ${#failed_scans[@]} -gt 0 ]]; then
     done
 fi
 
-echo
-print_header "Additional Commands"
-print_info "To scan all default locations: uvx mcp-scan@latest inspect"
-print_info "To scan with verbose output: uvx mcp-scan@latest inspect --verbose"
-print_info "To scan a specific file: uvx mcp-scan@latest inspect \"/path/to/config.json\""
-print_info "To view whitelist: uvx mcp-scan@latest whitelist"
 
-# Look for any additional MCP-related files
-echo
-print_header "Searching for additional MCP-related files"
-print_info "Searching for files containing 'mcp' or MCP server configurations..."
-
-# More targeted approach to find MCP configurations
-print_info "This may take a moment..."
-
-# Look for specific patterns that indicate MCP configuration
-additional_files=$(find "$HOME/Library/Application Support" "$HOME/.config" -name "*.json" -not -path "*/node_modules/*" 2>/dev/null | \
-                  xargs grep -l "mcpServers\|mcp.*server\|MCP.*config\|Context Protocol" 2>/dev/null | \
-                  grep -v -F "$(printf '%s\n' "${config_paths[@]}")" | head -10)
-
-if [[ -n "$additional_files" ]]; then
-    print_success "Found additional files that might contain MCP configurations:"
-    echo "$additional_files" | while read -r file; do
-        echo "  → $file"
-    done
-    echo
-    print_info "You might want to scan these manually with:"
-    echo "  uvx mcp-scan@latest inspect \"/path/to/file.json\""
-else
-    print_info "No additional MCP configuration files found in common locations"
-fi
 
 echo
 print_success "Scan complete!"

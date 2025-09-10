@@ -5,7 +5,7 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
 ## Files
 
 - `scan-mcp-configs.sh` - Main comprehensive scanning script
-- `easy-mcp-scanmcp-scan` - Simple wrapper script for easier execution
+- `mcp-scan` - Simple wrapper script for easier execution
 - `locations.json` - Configuration file containing all known MCP locations
 - `add-mcp-location.sh` - Helper script to add new locations to the config file
 - `README.md` - This documentation file
@@ -15,12 +15,37 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
 ### Quick Start
 
 ```bash
-# Run the scanner
-./easy-mcp-scan
+# Run the scanner (automatically shows server information before security scanning)
+./mcp-scan
 
 # Or run the full script directly
 ./scan-mcp-configs.sh
+
+# Show help
+./mcp-scan --help
 ```
+
+### Sample Output
+
+The scanner now automatically shows information about each MCP server before running security scans:
+
+```
+📦 MCP Server: context7
+  • resolve-library-id: Resolves a package/product name to a Context7-compatible library ID and returns a list of matching libraries.
+  • get-library-docs: Fetches up-to-date documentation for a library.
+
+⚠️  Security scan will check these MCP server capabilities for potential risks
+────────────────────────────────────────────────────────────────────────────────
+Invariant MCP-scan v0.3.11
+
+● Scanning /path/to/config.json found 1 server
+│
+└── context7
+    ├── tool       resolve-library-id        ✅ 
+    └── tool       get-library-docs          ✅ 
+```
+
+This gives you immediate context about what each MCP server does before showing the security analysis results.
 
 ### What the Script Does
 
@@ -41,11 +66,16 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
    - Replit Agent
    - Generic locations
 
-4. **Scans Found Configurations**: Uses `uvx mcp-scan@latest inspect` to analyze each found file
+4. **Inspects MCP Servers**: Automatically shows a concise summary of what each MCP server provides:
+   - Tool names and brief descriptions
+   - Server capabilities overview
+   - **Security context** before running security scans
 
-5. **Provides Clean Summary**: Shows only found files and scan results (no noise from missing files)
+5. **Scans Found Configurations**: Uses `uvx mcp-scan@latest scan` to analyze each found file for security issues
 
-6. **Searches for Additional Files**: Looks for other JSON files that might contain MCP configurations
+6. **Provides Clean Summary**: Shows only found files and scan results (no noise from missing files)
+
+7. **Searches for Additional Files**: Looks for other JSON files that might contain MCP configurations
 
 ### Sample Output
 
@@ -56,6 +86,18 @@ The script provides colored output showing:
 - ℹ **Blue**: Information and instructions
 
 The script now only shows files that were actually found, making the output much cleaner.
+
+### Server Information Display
+
+The scanner now automatically shows information about detected MCP servers before running security scans. This helps you:
+
+- **Understand what MCP servers do** before the security analysis
+- **Review server capabilities** and their potential security implications
+- **Debug configuration issues** by seeing if servers are properly detected
+- **Audit your MCP setup** to understand what access levels you've granted
+- **Get context** for security scan results
+
+**Security Note**: The server information display shows you exactly what capabilities each MCP server declares. This provides crucial context for understanding the security scan results that follow.
 
 ### Known MCP Configuration Locations
 
@@ -127,20 +169,27 @@ The script now handles JSON parsing dependencies automatically:
 The script also shows you how to run manual scans:
 
 ```bash
+# Run complete scan with automatic server information display
+./mcp-scan
+
 # Scan all default locations
-uvx mcp-scan@latest inspect
+uvx mcp-scan@latest scan
 
 # Scan with verbose output
-uvx mcp-scan@latest inspect --verbose
+uvx mcp-scan@latest scan --verbose
+
+# Inspect servers only (no security scan)
+uvx mcp-scan@latest inspect "/path/to/config.json"
 
 # Scan a specific file
-uvx mcp-scan@latest inspect "/path/to/config.json"
+uvx mcp-scan@latest scan "/path/to/config.json"
 
 # View whitelist
 uvx mcp-scan@latest whitelist
 
 # Get help
 uvx mcp-scan@latest --help
+./mcp-scan --help
 ```
 
 ## Troubleshooting

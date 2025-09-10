@@ -9,7 +9,7 @@ set -e
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_FILE="$SCRIPT_DIR/mcp-locations.json"
+CONFIG_FILE="$SCRIPT_DIR/locations.json"
 
 # Colors
 GREEN='\033[0;32m'
@@ -244,7 +244,7 @@ print_success "Configuration file updated successfully"
 print_info "Backup available at: $CONFIG_FILE.backup"
 echo
 print_info "Next steps:"
-echo "  • Run './mcp-scan' to test the new configuration"
+echo "  • Run './easy-mcp-scan' to test the new configuration"
 echo "  • The scanner will now check your new location: $PATH"
 echo
 print_info "To undo changes: mv $CONFIG_FILE.backup $CONFIG_FILE"

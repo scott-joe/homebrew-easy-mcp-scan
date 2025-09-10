@@ -5,10 +5,10 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
 ## Files
 
 - `scan-mcp-configs.sh` - Main comprehensive scanning script
-- `mcp-scan` - Simple wrapper script for easier execution
-- `mcp-locations.json` - Configuration file containing all known MCP locations
+- `easy-mcp-scanmcp-scan` - Simple wrapper script for easier execution
+- `locations.json` - Configuration file containing all known MCP locations
 - `add-mcp-location.sh` - Helper script to add new locations to the config file
-- `README-mcp-scanner.md` - This documentation file
+- `README.md` - This documentation file
 
 ## Usage
 
@@ -16,7 +16,7 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
 
 ```bash
 # Run the scanner
-./mcp-scan
+./easy-mcp-scan
 
 # Or run the full script directly
 ./scan-mcp-configs.sh
@@ -24,7 +24,7 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
 
 ### What the Script Does
 
-1. **Loads Configuration**: Reads MCP locations from `mcp-locations.json`
+1. **Loads Configuration**: Reads MCP locations from `locations.json`
 
 2. **Shows Categories**: Displays all editor/application categories being scanned
 
@@ -162,7 +162,7 @@ Some files (like general `settings.json` files) might exist but not contain MCP 
 
 ## Adding New Locations
 
-To add new MCP configuration locations, edit the `mcp-locations.json` file. You can either:
+To add new MCP configuration locations, edit the `locations.json` file. You can either:
 
 ### Add to an existing category:
 ```json

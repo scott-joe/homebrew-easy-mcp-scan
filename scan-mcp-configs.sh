@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # MCP Configuration Scanner for macOS
-# This script finds and scans all known MCP configuration files using mcp-scan
+# This script finds and scans all known MCP configuration files using easy-mcp-scan
 
 set -e
 
@@ -9,7 +9,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Configuration file with MCP locations
-CONFIG_FILE="$SCRIPT_DIR/mcp-locations.json"
+CONFIG_FILE="$SCRIPT_DIR/locations.json"
 
 # Colors for output
 RED='\033[0;31m'

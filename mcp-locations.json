@@ -1,0 +1,96 @@
+{
+  "description": "Known MCP configuration file locations for macOS",
+  "version": "1.0",
+  "locations": {
+    "vscode": {
+      "name": "Visual Studio Code",
+      "paths": [
+        "$HOME/Library/Application Support/Code/User/mcp.json",
+        "$HOME/.vscode/mcp.json",
+        "$HOME/Library/Application Support/Code/User/settings.json"
+      ]
+    },
+    "vscode_insiders": {
+      "name": "Visual Studio Code Insiders",
+      "paths": [
+        "$HOME/Library/Application Support/Code - Insiders/User/mcp.json",
+        "$HOME/Library/Application Support/Code - Insiders/User/settings.json"
+      ]
+    },
+    "cursor": {
+      "name": "Cursor Editor",
+      "paths": [
+        "$HOME/.cursor/mcp.json",
+        "$HOME/Library/Application Support/Cursor/User/mcp.json",
+        "$HOME/Library/Application Support/Cursor/User/settings.json"
+      ]
+    },
+    "claude_desktop": {
+      "name": "Claude Desktop",
+      "paths": [
+        "$HOME/Library/Application Support/Claude/claude_desktop_config.json"
+      ]
+    },
+    "windsurf": {
+      "name": "Windsurf (Codeium)",
+      "paths": [
+        "$HOME/.codeium/windsurf/mcp_config.json",
+        "$HOME/Library/Application Support/Windsurf/User/mcp.json"
+      ]
+    },
+    "void_editor": {
+      "name": "Void Editor",
+      "paths": [
+        "$HOME/.void-editor/mcp.json"
+      ]
+    },
+    "continue_dev": {
+      "name": "Continue.dev",
+      "paths": [
+        "$HOME/.continue/config.json",
+        "$HOME/Library/Application Support/continue/config.json"
+      ]
+    },
+    "zed": {
+      "name": "Zed Editor",
+      "paths": [
+        "$HOME/.config/zed/settings.json",
+        "$HOME/Library/Application Support/Zed/settings.json"
+      ]
+    },
+    "supermaven": {
+      "name": "Supermaven",
+      "paths": [
+        "$HOME/.supermaven/config.json"
+      ]
+    },
+    "aider": {
+      "name": "Aider",
+      "paths": [
+        "$HOME/.aider/mcp.json",
+        "$HOME/.config/aider/mcp.json"
+      ]
+    },
+    "replit": {
+      "name": "Replit Agent",
+      "paths": [
+        "$HOME/.replit/mcp.json"
+      ]
+    },
+    "generic": {
+      "name": "Generic MCP Locations",
+      "paths": [
+        "$HOME/.config/mcp.json",
+        "$HOME/.mcp/config.json",
+        "$HOME/Library/Preferences/mcp.json",
+        "$HOME/.local/share/mcp/config.json"
+      ]
+    },
+    "test_app": {
+      "name": "Test Application",
+      "paths": [
+        "$HOME/.testapp/config.json"
+      ]
+    }
+  }
+}

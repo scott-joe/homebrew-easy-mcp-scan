@@ -16,8 +16,8 @@ if [[ -n "$EASY_MCP_SCAN_CONFIG_DIR" ]]; then
     # Homebrew installation - use the config directory set by wrapper
     CONFIG_FILE="$EASY_MCP_SCAN_CONFIG_DIR/locations.json"
 else
-    # Local development - use relative path
-    CONFIG_FILE="$SCRIPT_DIR/locations.json"
+    # Local development - use relative path from bin/ to config/
+    CONFIG_FILE="$SCRIPT_DIR/../config/locations.json"
 fi
 
 # Colors

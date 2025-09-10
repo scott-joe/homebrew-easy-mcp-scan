@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git", "--repository", "/path/to/repo"]
+    },
+    "sqlite": {
+      "command": "uvx", 
+      "args": ["mcp-server-sqlite", "--db-path", "/path/to/database.db"]
+    },
+    "web-search": {
+      "command": "node",
+      "args": ["/path/to/custom-mcp-server.js"],
+      "env": {
+        "SEARCH_API_KEY": "your-search-api-key"
+      }
+    }
+  }
+}

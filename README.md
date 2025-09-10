@@ -28,7 +28,10 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
 
 ```bash
 # Clone or download the repository, then run:
-./mcp-scan
+./bin/mcp-scan
+
+# Or run directly:
+./bin/scan-mcp-configs.sh
 ```
 
 ## Usage
@@ -40,13 +43,13 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
 mcp-scan
 
 # If running locally:
-./mcp-scan
+./bin/mcp-scan
 
 # Or run the full script directly
-./scan-mcp-configs.sh
+./bin/scan-mcp-configs.sh
 
 # Show help
-./mcp-scan --help  # (or mcp-scan --help if installed via Homebrew)
+./bin/mcp-scan --help  # (or mcp-scan --help if installed via Homebrew)
 ```
 
 ### Sample Output
@@ -314,6 +317,37 @@ Category: my_app
 Display Name: My Application  
 Path: $HOME/.myapp/mcp.json
 ```
+
+## Project Structure
+
+```
+easy-mcp-scan/
+├── bin/                    # Executable scripts
+│   ├── mcp-scan           # Main wrapper script
+│   ├── scan-mcp-configs.sh # Core scanning functionality
+│   └── add-mcp-location.sh # Location management script
+├── config/                 # Configuration files
+│   └── locations.json     # Known MCP location definitions
+├── docs/                   # Documentation
+│   └── HOMEBREW_INSTALL.md # Homebrew installation guide
+├── examples/               # Example MCP configurations
+│   ├── claude-desktop-example.json
+│   ├── vscode-example.json
+│   └── docker-example.json
+├── homebrew/               # Homebrew packaging
+│   ├── easy-mcp-scan.rb   # Homebrew formula
+│   └── update-formula.sh  # Formula update script
+├── CHANGELOG.md           # Version history
+├── LICENSE                # MIT license
+└── README.md             # This file
+```
+
+## Examples
+
+Check out the `examples/` directory for sample MCP configurations:
+- **Claude Desktop**: Standard MCP server configurations
+- **VSCode**: Development-focused MCP setups
+- **Docker**: Container-based MCP servers
 
 ## About MCP (Model Context Protocol)
 

@@ -10,16 +10,19 @@ class EasyMcpScan < Formula
 
   def install
     # Install the main scanning script to libexec
-    libexec.install "scan-mcp-configs.sh"
+    libexec.install "bin/scan-mcp-configs.sh"
     
     # Install the helper script to libexec
-    libexec.install "add-mcp-location.sh"
+    libexec.install "bin/add-mcp-location.sh"
     
     # Install the configuration file to share
-    (share/"easy-mcp-scan").install "locations.json"
+    (share/"easy-mcp-scan").install "config/locations.json"
     
     # Install documentation
     (share/"easy-mcp-scan").install "README.md"
+    
+    # Install examples
+    (share/"easy-mcp-scan"/"examples").install Dir["examples/*"]
     
     # Create the main executable wrapper in bin
     (bin/"mcp-scan").write <<~EOS

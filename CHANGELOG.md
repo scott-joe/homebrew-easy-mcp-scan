@@ -12,10 +12,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Organized project structure with proper directories
 - Example MCP configurations for different editors
 - Support for uvx, npx, and Docker-based MCP servers
+- **Comprehensive MCP location database**: Added support for 20+ MCP-enabled applications:
+  - **JetBrains IDEs**: IntelliJ IDEA, PyCharm, WebStorm, Rider, Android Studio
+  - **VSCode Extensions**: Cline, Roo-Cline
+  - **Additional AI Tools**: GitHub Copilot, Sourcegraph Cody, BoltAI, Tabby Terminal
+  - **MCP Utilities**: MCP Inspector, MCP Config Manager, MCP-Cloud
+  - **Platform Support**: Windows and Linux paths for cross-platform compatibility
+  - **Warp Terminal**: Full integration with Warp's MCP configuration system
+- Platform-specific path support with `platforms` field
+- Notes field for applications with non-file-based configurations
+- Version 2.0 configuration format with enhanced metadata
 
 ### Changed
 - Reorganized codebase into logical directories (bin/, config/, docs/, etc.)
 - Updated scripts to work with both local and Homebrew installations
+- **Major configuration upgrade**: locations.json now covers comprehensive MCP ecosystem
+- Enhanced location detection with cross-platform support
 
 ## [1.0.0] - 2024-09-10
 

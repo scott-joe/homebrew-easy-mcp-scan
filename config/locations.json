@@ -1,6 +1,7 @@
 {
-  "description": "Known MCP configuration file locations for macOS",
-  "version": "1.0",
+  "description": "Comprehensive MCP configuration file locations for popular AI tools",
+  "version": "2.0",
+  "last_updated": "2025-09-10",
   "locations": {
     "vscode": {
       "name": "Visual Studio Code",
@@ -86,11 +87,124 @@
         "$HOME/.local/share/mcp/config.json"
       ]
     },
-    "test_app": {
-      "name": "Test Application",
+    "jetbrains_intellij": {
+      "name": "IntelliJ IDEA",
+      "paths": [],
+      "notes": "Uses built-in MCP server since version 2025.2. Configuration done through IDE settings."
+    },
+    "jetbrains_pycharm": {
+      "name": "PyCharm",
+      "paths": [],
+      "notes": "Uses built-in MCP server since version 2025.2. Configuration done through IDE settings."
+    },
+    "jetbrains_webstorm": {
+      "name": "WebStorm",
+      "paths": [],
+      "notes": "Uses built-in MCP server since version 2025.2. Configuration done through IDE settings."
+    },
+    "jetbrains_rider": {
+      "name": "JetBrains Rider",
+      "paths": [],
+      "notes": "Uses built-in MCP server since version 2025.2. Configuration done through IDE settings."
+    },
+    "android_studio": {
+      "name": "Android Studio",
+      "paths": [],
+      "notes": "Uses JetBrains MCP integration. Configuration through IDE settings."
+    },
+    "cline": {
+      "name": "Cline (VSCode Extension)",
       "paths": [
-        "$HOME/.testapp/config.json"
+        "$HOME/.vscode-server/data/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
+        "%APPDATA%/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json"
+      ],
+      "platforms": {
+        "macOS": "$HOME/.vscode-server/data/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
+        "windows": "%APPDATA%/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
+        "linux": "$HOME/.vscode-server/data/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json"
+      }
+    },
+    "roo_cline": {
+      "name": "Roo-Cline (VSCode Extension)",
+      "paths": [
+        "%APPDATA%/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json",
+        "%APPDATA%/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_custom_modes.json"
+      ],
+      "platforms": {
+        "windows": [
+          "%APPDATA%/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json",
+          "%APPDATA%/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_custom_modes.json"
+        ]
+      }
+    },
+    "github_copilot": {
+      "name": "GitHub Copilot",
+      "paths": [],
+      "notes": "MCP configuration is done through repository settings on GitHub.com under Settings > Code & automation > Copilot > Coding agent"
+    },
+    "sourcegraph_cody": {
+      "name": "Sourcegraph Cody",
+      "paths": [],
+      "notes": "Uses OpenCtx for MCP integration. Configuration in VS Code settings.json under 'openctx.providers'"
+    },
+    "boltai": {
+      "name": "BoltAI",
+      "paths": [
+        "$HOME/.boltai/mcp.json"
+      ],
+      "platforms": {
+        "macOS": "/Users/<user>/.boltai/mcp.json"
+      }
+    },
+    "tabby_terminal": {
+      "name": "Tabby Terminal",
+      "paths": [],
+      "notes": "Uses plugin-based MCP server. Configuration through Tabby Settings > Plugins > MCP"
+    },
+    "mcp_config_manager": {
+      "name": "MCP Config Manager (Python package)",
+      "paths": [
+        "$HOME/.vscode-server/data/User/globalStorage/anthropic.claude/settings/claude_desktop_config.json",
+        "$HOME/Library/Application Support/Claude/claude_desktop_config.json",
+        "%APPDATA%/Claude/claude_desktop_config.json"
+      ],
+      "notes": "Python package for managing MCP configurations across multiple clients"
+    },
+    "mcp_cloud": {
+      "name": "MCP-Cloud",
+      "paths": [],
+      "notes": "Cloud-hosted MCP servers with web-based configuration"
+    },
+    "mcp_inspector": {
+      "name": "MCP Inspector",
+      "paths": [],
+      "notes": "Development tool for inspecting MCP servers. Run with 'npx @modelcontextprotocol/inspector'"
+    },
+    "claude_desktop_windows": {
+      "name": "Claude Desktop (Windows)",
+      "paths": [
+        "%APPDATA%/Claude/claude_desktop_config.json"
       ]
+    },
+    "claude_desktop_ec2": {
+      "name": "Claude Desktop (EC2)",
+      "paths": [
+        "$HOME/.vscode-server/data/User/globalStorage/anthropic.claude/settings/claude_desktop_config.json"
+      ]
+    },
+    "warp_terminal": {
+      "name": "Warp Terminal",
+      "paths": [
+        "$HOME/Library/Application Support/dev.warp.Warp-Stable/mcp",
+        "$HOME/.local/state/warp-terminal/mcp",
+        "%LOCALAPPDATA%/warp/Warp/data/logs/mcp"
+      ],
+      "platforms": {
+        "macOS": "$HOME/Library/Application Support/dev.warp.Warp-Stable/mcp",
+        "linux": "${XDG_STATE_HOME:-$HOME/.local/state}/warp-terminal/mcp",
+        "windows": "%LOCALAPPDATA%/warp/Warp/data/logs/mcp"
+      },
+      "notes": "Configuration done through Warp Drive > Personal > MCP Servers or Settings > AI > Manage MCP servers"
     }
   }
 }

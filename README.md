@@ -1,22 +1,22 @@
-# MCP Configuration Scanner
+# "Easy" MCP Configuration Scanner
 
-This directory contains scripts to scan for Model Context Protocol (MCP) configurations across all known locations on macOS.
+This is an extension of the [Invariant Labs](https://invariantlabs.ai/blog/introducing-mcp-scan) mcp-scan tool: https://github.com/invariantlabs-ai/mcp-scan. Their version only checked a handful of locations and I wanted to see if I could extend it and add it as a Homebrew Tap. If this works I'll see about submitting a PR to the real thing.
+
+It scans for Model Context Protocol (MCP) configurations across all known locations on macOS.
 
 ## Files
 
-- `scan-mcp-configs.sh` - Main comprehensive scanning script
 - `mcp-scan` - Simple wrapper script for easier execution
 - `locations.json` - Configuration file containing all known MCP locations
+- `scan-mcp-configs.sh` - Main comprehensive scanning script
 - `add-mcp-location.sh` - Helper script to add new locations to the config file
-- `README.md` - This documentation file
 
 ## Installation
 
 ### Option 1: Homebrew Installation (Recommended)
 
 ```bash
-# Coming soon - will be available via Homebrew tap
-# brew tap your-username/easy-mcp-scan
+# brew tap scott-joe/easy-mcp-scan
 # brew install easy-mcp-scan
 
 # Then use from anywhere:
@@ -190,34 +190,6 @@ The script now handles JSON parsing dependencies automatically:
 2. **Auto-install**: If `jq` is missing but Homebrew is available, offers to install it
 3. **Fallback**: Uses Node.js if `jq` is unavailable and user declines installation
 4. **Graceful exit**: Provides clear instructions if neither is available
-
-## Manual MCP Scanning Commands
-
-The script also shows you how to run manual scans:
-
-```bash
-# Run complete scan with automatic server information display
-./mcp-scan
-
-# Scan all default locations
-uvx mcp-scan@latest scan
-
-# Scan with verbose output
-uvx mcp-scan@latest scan --verbose
-
-# Inspect servers only (no security scan)
-uvx mcp-scan@latest inspect "/path/to/config.json"
-
-# Scan a specific file
-uvx mcp-scan@latest scan "/path/to/config.json"
-
-# View whitelist
-uvx mcp-scan@latest whitelist
-
-# Get help
-uvx mcp-scan@latest --help
-./mcp-scan --help
-```
 
 ## Troubleshooting
 

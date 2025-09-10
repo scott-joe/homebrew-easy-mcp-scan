@@ -10,19 +10,43 @@ This directory contains scripts to scan for Model Context Protocol (MCP) configu
 - `add-mcp-location.sh` - Helper script to add new locations to the config file
 - `README.md` - This documentation file
 
+## Installation
+
+### Option 1: Homebrew Installation (Recommended)
+
+```bash
+# Coming soon - will be available via Homebrew tap
+# brew tap your-username/easy-mcp-scan
+# brew install easy-mcp-scan
+
+# Then use from anywhere:
+# mcp-scan
+# mcp-scan-add-location
+```
+
+### Option 2: Direct Usage (Current)
+
+```bash
+# Clone or download the repository, then run:
+./mcp-scan
+```
+
 ## Usage
 
 ### Quick Start
 
 ```bash
-# Run the scanner (automatically shows server information before security scanning)
+# If installed via Homebrew:
+mcp-scan
+
+# If running locally:
 ./mcp-scan
 
 # Or run the full script directly
 ./scan-mcp-configs.sh
 
 # Show help
-./mcp-scan --help
+./mcp-scan --help  # (or mcp-scan --help if installed via Homebrew)
 ```
 
 ### Sample Output

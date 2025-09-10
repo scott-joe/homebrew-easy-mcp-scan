@@ -1,0 +1,28 @@
+# Backup files
+*.backup
+*.tmp
+
+# Homebrew testing
+homebrew-test-tap/
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.bak
+*~
+
+# Log files
+*.log
+
+# Test output
+test-output/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Configuration backups (created by add-mcp-location.sh)
+locations.json.backup

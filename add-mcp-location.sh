@@ -9,7 +9,16 @@ set -e
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_FILE="$SCRIPT_DIR/locations.json"
+
+# Configuration file with MCP locations
+# Support both local development and Homebrew installation
+if [[ -n "$EASY_MCP_SCAN_CONFIG_DIR" ]]; then
+    # Homebrew installation - use the config directory set by wrapper
+    CONFIG_FILE="$EASY_MCP_SCAN_CONFIG_DIR/locations.json"
+else
+    # Local development - use relative path
+    CONFIG_FILE="$SCRIPT_DIR/locations.json"
+fi
 
 # Colors
 GREEN='\033[0;32m'
@@ -92,9 +101,9 @@ echo
 
 # Show current categories
 print_info "Current categories in the configuration:"
-/opt/homebrew/bin/jq -r '.locations | keys[]' "$CONFIG_FILE" | while read -r cat; do
-    cat_name=$(/opt/homebrew/bin/jq -r ".locations.\"$cat\".name" "$CONFIG_FILE")
-    path_count=$(/opt/homebrew/bin/jq -r ".locations.\"$cat\".paths | length" "$CONFIG_FILE")
+jq -r '.locations | keys[]' "$CONFIG_FILE" | while read -r cat; do
+    cat_name=$(jq -r ".locations.\"$cat\".name" "$CONFIG_FILE")
+    path_count=$(jq -r ".locations.\"$cat\".paths | length" "$CONFIG_FILE")
     echo "  • $cat_name ($cat) - $path_count path(s)"
 done
 echo
@@ -120,9 +129,9 @@ done
 
 # Check if category exists
 CATEGORY_EXISTS=false
-if /opt/homebrew/bin/jq -e ".locations.\"$CATEGORY\"" "$CONFIG_FILE" > /dev/null 2>&1; then
+if jq -e ".locations.\"$CATEGORY\"" "$CONFIG_FILE" > /dev/null 2>&1; then
     CATEGORY_EXISTS=true
-    existing_name=$(/opt/homebrew/bin/jq -r ".locations.\"$CATEGORY\".name" "$CONFIG_FILE")
+    existing_name=$(jq -r ".locations.\"$CATEGORY\".name" "$CONFIG_FILE")
     print_info "Category '$CATEGORY' already exists as: $existing_name"
     NAME="$existing_name"
 else
@@ -187,7 +196,7 @@ echo
 
 # Create backup
 print_info "Creating backup of configuration file..."
-if ! /bin/cp "$CONFIG_FILE" "$CONFIG_FILE.backup"; then
+if ! cp "$CONFIG_FILE" "$CONFIG_FILE.backup"; then
     print_error "Failed to create backup file"
     exit 1
 fi
@@ -195,16 +204,16 @@ print_success "Backup created: $CONFIG_FILE.backup"
 echo
 
 # Check for duplicate paths
-if /opt/homebrew/bin/jq -r '.locations[].paths[]' "$CONFIG_FILE" 2>/dev/null | /usr/bin/grep -Fxq "$PATH" 2>/dev/null; then
+if jq -r '.locations[].paths[]' "$CONFIG_FILE" 2>/dev/null | grep -Fxq "$PATH" 2>/dev/null; then
     print_warning "This path already exists in the configuration!"
-    existing_category=$(/opt/homebrew/bin/jq -r --arg path "$PATH" '.locations | to_entries[] | select(.value.paths[] == $path) | .key' "$CONFIG_FILE" 2>/dev/null)
-    existing_name=$(/opt/homebrew/bin/jq -r ".locations.\"$existing_category\".name" "$CONFIG_FILE" 2>/dev/null)
+    existing_category=$(jq -r --arg path "$PATH" '.locations | to_entries[] | select(.value.paths[] == $path) | .key' "$CONFIG_FILE" 2>/dev/null)
+    existing_name=$(jq -r ".locations.\"$existing_category\".name" "$CONFIG_FILE" 2>/dev/null)
     print_info "Found in category: $existing_name ($existing_category)"
     echo
     read -p "Add it anyway? (y/N): " -r
     if [[ ! $REPLY =~ ^[Yy]$ ]]; then
         print_info "Operation cancelled - no changes made"
-        /bin/rm "$CONFIG_FILE.backup"
+        rm "$CONFIG_FILE.backup"
         exit 0
     fi
 fi
@@ -216,25 +225,25 @@ if [ "$CATEGORY_EXISTS" = true ]; then
     print_info "Adding path to existing category: $CATEGORY"
     
     # Add path to existing category
-    if ! /opt/homebrew/bin/jq ".locations.\"$CATEGORY\".paths += [\"$PATH\"]" "$CONFIG_FILE" > "$CONFIG_FILE.tmp"; then
+    if ! jq ".locations.\"$CATEGORY\".paths += [\"$PATH\"]" "$CONFIG_FILE" > "$CONFIG_FILE.tmp"; then
         print_error "Failed to update configuration file"
-        /bin/rm -f "$CONFIG_FILE.tmp"
+        rm -f "$CONFIG_FILE.tmp"
         exit 1
     fi
     
-    /bin/mv "$CONFIG_FILE.tmp" "$CONFIG_FILE"
+    mv "$CONFIG_FILE.tmp" "$CONFIG_FILE"
     print_success "✅ Added path '$PATH' to category '$CATEGORY'"
 else
     print_info "Creating new category: $CATEGORY"
     
     # Create new category
-    if ! /opt/homebrew/bin/jq ".locations.\"$CATEGORY\" = {\"name\": \"$NAME\", \"paths\": [\"$PATH\"]}" "$CONFIG_FILE" > "$CONFIG_FILE.tmp"; then
+    if ! jq ".locations.\"$CATEGORY\" = {\"name\": \"$NAME\", \"paths\": [\"$PATH\"]}" "$CONFIG_FILE" > "$CONFIG_FILE.tmp"; then
         print_error "Failed to update configuration file"
-        /bin/rm -f "$CONFIG_FILE.tmp"
+        rm -f "$CONFIG_FILE.tmp"
         exit 1
     fi
     
-    /bin/mv "$CONFIG_FILE.tmp" "$CONFIG_FILE"
+    mv "$CONFIG_FILE.tmp" "$CONFIG_FILE"
     print_success "✅ Created new category '$CATEGORY' with path '$PATH'"
 fi
 

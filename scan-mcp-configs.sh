@@ -34,7 +34,14 @@ done
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Configuration file with MCP locations
-CONFIG_FILE="$SCRIPT_DIR/locations.json"
+# Support both local development and Homebrew installation
+if [[ -n "$EASY_MCP_SCAN_CONFIG_DIR" ]]; then
+    # Homebrew installation - use the config directory set by wrapper
+    CONFIG_FILE="$EASY_MCP_SCAN_CONFIG_DIR/locations.json"
+else
+    # Local development - use relative path
+    CONFIG_FILE="$SCRIPT_DIR/locations.json"
+fi
 
 # Colors for output
 RED='\033[0;31m'

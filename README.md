@@ -1,6 +1,8 @@
 # "Easy" MCP Configuration Scanner
 
-This is an extension of the [Invariant Labs](https://invariantlabs.ai/blog/introducing-mcp-scan) mcp-scan tool: https://github.com/invariantlabs-ai/mcp-scan. Their version only checked a handful of locations and I wanted to see if I could extend it and add it as a Homebrew Tap. If this works I'll see about submitting a PR to the real thing.
+This is wrapper for [Invariant Labs](https://invariantlabs.ai/blog/introducing-mcp-scan) mcp-scan tool: https://github.com/invariantlabs-ai/mcp-scan.
+
+Their version only checked a handful of locations and I wanted to see if I could extend it and add it as a Homebrew Tap. If this works I'll see about submitting a PR to the real thing.
 
 It scans for Model Context Protocol (MCP) configurations across all known locations on macOS.
 
